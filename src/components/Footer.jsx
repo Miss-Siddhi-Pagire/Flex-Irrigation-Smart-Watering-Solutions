@@ -1,5 +1,5 @@
-import Icon from './Icon';
 import { PRODUCTS, shortProductName } from '../data/products';
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL } from '../data/contact';
 
 export default function Footer({ onSelectService }) {
   const year = new Date().getFullYear();
@@ -9,12 +9,9 @@ export default function Footer({ onSelectService }) {
       <div className="w">
         <div className="fg">
           <div>
-            <div className="lg" style={{ marginBottom: 14 }}>
-              <span>
-                <Icon name="droplet" />
-              </span>
-              Mauli Drip Irrigation
-            </div>
+            <a href="#home" className="lg" style={{ marginBottom: 14 }}>
+              <img src="/mauli-logo.png" alt="Mauli Drip Pipe — Shetkari Hitay, Shetkari Sukhay" />
+            </a>
             <p className="m">
               Quality, reliable and cost-effective drip irrigation products for farmers—helping every drop grow more.
             </p>
@@ -49,9 +46,9 @@ export default function Footer({ onSelectService }) {
           <div>
             <h3>Reach Us</h3>
             <ul className="m">
-              <li>Plot No. 12, Sample Agri Park, Sample City 000000</li>
+              <li>{BUSINESS_ADDRESS}</li>
               <li><a href="tel:+919356161738">+91 93561 61738</a></li>
-              <li><a href="mailto:contact@example.com">contact@example.com</a></li>
+              <li><a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a></li>
               <li>Mon–Sun, 9:00 AM – 6:00 PM</li>
             </ul>
           </div>

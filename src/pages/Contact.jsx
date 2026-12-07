@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Icon from '../components/Icon';
 import SplitHeading from '../components/SplitHeading';
 import { PRODUCTS } from '../data/products';
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_MAP_URL } from '../data/contact';
 
 export default function Contact({ selectedProduct }) {
   const [name, setName] = useState('');
@@ -44,7 +45,7 @@ export default function Contact({ selectedProduct }) {
                 <Icon name="phone" />
                 Call Now
               </a>
-              <a className="b o" href="mailto:contact@example.com">
+              <a className="b o" href={`mailto:${BUSINESS_EMAIL}`}>
                 <Icon name="mail" />
                 Email Us
               </a>
@@ -78,10 +79,10 @@ export default function Contact({ selectedProduct }) {
             <div className="avail-row bd sp rv fly-drop" style={{ '--d': '0.16s' }}>
               <Icon name="map-pin" />
               <div>
-                <b>Sample Location</b>
+                <b>Vambori Location</b>
                 <br />
                 <span className="m" style={{ fontSize: 13 }}>
-                  Plot No. 12, Sample Agri Park, Sample City
+                  {BUSINESS_ADDRESS}
                 </span>
               </div>
             </div>
@@ -106,24 +107,24 @@ export default function Contact({ selectedProduct }) {
                 +91 93561 61738
               </div>
             </a>
-            <a className="in-c bd sp rv fly-drop" style={{ '--d': '0.16s' }} href="mailto:contact@example.com">
+            <a className="in-c bd sp rv fly-drop" style={{ '--d': '0.16s' }} href={`mailto:${BUSINESS_EMAIL}`}>
               <Icon name="mail" />
               <div>
                 <b>Email</b>
-                contact@example.com
+                {BUSINESS_EMAIL}
               </div>
             </a>
             <a
               className="in-c bd sp rv fly-drop"
               style={{ '--d': '0.24s' }}
-              href="https://www.google.com/maps/search/?api=1&query=Sample+City"
+              href={BUSINESS_MAP_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
               <Icon name="map-pin" />
               <div>
                 <b>Facility Address</b>
-                Plot No. 12, Sample Agri Industrial Park, Sample City – 000000
+                {BUSINESS_ADDRESS}
               </div>
             </a>
             <div className="in-c bd sp rv fly-drop" style={{ '--d': '0s' }}>

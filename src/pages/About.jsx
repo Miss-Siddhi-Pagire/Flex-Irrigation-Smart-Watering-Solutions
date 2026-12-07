@@ -4,7 +4,7 @@ import SplitHeading from '../components/SplitHeading';
 const MILESTONES = [
   { yr: 'Year 1', title: 'Foundation', desc: 'Started supporting regional growers with practical drip irrigation guidance.' },
   { yr: 'Phase 2', title: 'Supply Hub', desc: 'Expanded supply & quality-testing facility for drip and lateral piping.' },
-  { yr: 'Phase 3', title: 'Product Range', desc: 'Introduced Round Drip, Flat Drip, and Rain Pipe product lines.' },
+  { yr: 'Phase 3', title: 'Product Range', desc: 'Introduced Hydrogol Drip, Flat Drip, and Rain Pipe product lines.' },
   { yr: 'Today', title: '5.0 ★ Partner', desc: 'Serving smallholders to large agri-projects 7 days a week.' },
 ];
 

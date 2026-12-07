@@ -4,7 +4,7 @@ import { PRODUCTS, shortProductName } from '../data/products';
 import { useEffect, useRef } from 'react';
 
 const QUICK_PICKS = [
-  { idx: 0, img: 'F5.jfif', alt: 'Round Drip', title: 'Mauli Round Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-t', delay: '0s' },
+  { idx: 0, img: 'F5.jfif', alt: 'Hydrogol Drip', title: 'Mauli Hydrogol Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-t', delay: '0s' },
   { idx: 1, img: '/MAULI%20Irrigation%20in%20the%20Fields.png', alt: 'Flat Drip', title: 'Mauli Flat Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-r', delay: '.08s' },
   { idx: 2, img: 'F4.jfif', alt: 'Rain Pipe', title: 'Mauli Rain Pipe', sub: '3–8m Spray Coverage', fly: 'fly-b', delay: '.16s' },
 ];
@@ -167,7 +167,7 @@ export default function Services({ activeTab, onSelectTab, onSelectQuote }) {
               <thead>
                 <tr>
                   <th>Feature</th>
-                  <th>Mauli Round Drip</th>
+                  <th>Mauli Hydrogol Drip</th>
                   <th>Mauli Flat Drip</th>
                   <th>Mauli Rain Pipe</th>
                 </tr>

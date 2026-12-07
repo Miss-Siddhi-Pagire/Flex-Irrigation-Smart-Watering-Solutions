@@ -3,8 +3,6 @@ import Icon from '../components/Icon';
 import SplitHeading from '../components/SplitHeading';
 import { HERO_SLIDES, PRODUCTS, shortProductName } from '../data/products';
 import { GALLERY_ITEMS } from '../data/gallery';
-import { FAQS } from '../data/faqs';
-import { CROP_DATA, CROP_OPTIONS, SOIL_PROFILES } from '../data/cropData';
 
 const TRUST_ITEMS = [
   { icon: 'award', title: '5.0 ★ Farmer Rating', sub: 'Verified customer trust' },
@@ -17,7 +15,7 @@ const TESTIMONIALS = [
   {
     avatar: 'A',
     quote:
-      '“Switching our 6-acre orchard to Mauli 16mm Round Drip Pipe cut borewell pumping hours in half. Emitter flow remained uniform at 4 LPH even at the far tail end.”',
+      '“Switching our 6-acre orchard to Mauli 16mm Hydrogol Drip Pipe cut borewell pumping hours in half. Emitter flow remained uniform at 4 LPH even at the far tail end.”',
     name: 'Sample Grower 1',
     region: 'Orchard Plot • Sample Region',
   },
@@ -96,24 +94,6 @@ export default function Home({ heroReady, onSelectService }) {
     }, 2600);
     return () => clearInterval(timer);
   }, [carPaused]);
-
-  // Interactive Water-Saving & Yield Calculator state
-  const [cropKey, setCropKey] = useState('orchard');
-  const [acres, setAcres] = useState(5);
-  const [soilMul, setSoilMul] = useState(1);
-
-  const crop = CROP_DATA[cropKey];
-  const waterPct = Math.min(74, Math.round(crop.water * (soilMul > 1 ? 1.06 : 1)));
-  const litersM = ((crop.baseL * acres * soilMul) / 1000000).toFixed(2);
-  const acreLabel = `${acres} ${acres === 1 ? 'Acre' : 'Acres'}`;
-
-  const handleCalcQuote = () => {
-    const txt = `Hi Mauli Drip Irrigation! I used your Farm Estimator for ${acreLabel} (${crop.sys}). Estimated saving: ${waterPct}% water (${litersM}M L/season). Please share a quote.`;
-    window.open(`https://wa.me/919356161738?text=${encodeURIComponent(txt)}`, '_blank');
-  };
-
-  // FAQ accordion state
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <section className="pg on" id="p-home">
@@ -257,7 +237,7 @@ export default function Home({ heroReady, onSelectService }) {
       </div>
 
       {/* About Summary */}
-      <div className="sc">
+      <div className="sc home-about">
         <div className="w g2">
           <div className="ab">
             <div className="im rv fly-l">
@@ -294,7 +274,7 @@ export default function Home({ heroReady, onSelectService }) {
               </li>
               <li>
                 <Icon name="check" />
-                Dependable Round Drip, Flat Drip, and Rain Pipe systems built to last
+                Dependable Hydrogol Drip, Flat Drip, and Rain Pipe systems built to last
               </li>
               <li>
                 <Icon name="check" />
@@ -349,7 +329,7 @@ export default function Home({ heroReady, onSelectService }) {
             {PRODUCTS.slice(0, 4).map((p, k) => (
               <div
                 key={p.n}
-                className={`pc tl bd sp rv fly-drop${activeProductIdx === k ? ' is-active' : ''}`}
+                className={`pc tl bd sp in${activeProductIdx === k ? ' is-active' : ''}`}
                 style={{ '--d': `${k * 0.11}s`, '--wd': `${k * 0.55}s` }}
               >
                 <div className="im">
@@ -381,226 +361,6 @@ export default function Home({ heroReady, onSelectService }) {
                 <span className="pc-bar" aria-hidden="true" />
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Interactive Water & Yield Savings Estimator */}
-      <div className="sc">
-        <div className="w">
-          <div className="hd rv fly-l">
-            <div>
-              <div className="ey">
-                <Icon name="calculator" />
-                Interactive farm estimator
-              </div>
-              <SplitHeading as="h2" className="split-h2 rv">
-                Calculate your <em>water &amp; yield gain</em>
-              </SplitHeading>
-            </div>
-            <p className="m" style={{ maxWidth: 420 }}>
-              Select your crop type and acreage to see which Mauli Drip Irrigation setup fits best and how much water
-              you conserve each season.
-            </p>
-          </div>
-          <div className="calc-wrap rv fly-b bd sp" id="calc">
-            <div style={{ display: 'grid', gap: 20, alignContent: 'start' }}>
-              <div>
-                <b style={{ display: 'block', marginBottom: 10, fontSize: 14 }}>
-                  1. Choose your primary crop category
-                </b>
-                <div className="calc-crops" id="calcCrops">
-                  {CROP_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      className={`crop-btn${cropKey === opt.key ? ' on' : ''}`}
-                      onClick={() => setCropKey(opt.key)}
-                    >
-                      <Icon name={opt.icon} />
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="range-box">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <b style={{ fontSize: 14 }}>2. Farm area (Acres)</b>
-                  <span
-                    style={{ font: "700 22px 'Fraunces',serif", color: 'var(--a)' }}
-                    id="acreVal"
-                  >
-                    {acreLabel}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  id="acreRange"
-                  min="1"
-                  max="50"
-                  value={acres}
-                  onChange={(e) => setAcres(+e.target.value)}
-                  aria-label="Farm size in acres"
-                />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--m)' }}>
-                  <span>1 Acre</span>
-                  <span>25 Acres</span>
-                  <span>50 Acres</span>
-                </div>
-              </div>
-              <div className="range-box">
-                <b style={{ fontSize: 14 }}>3. Soil &amp; terrain profile</b>
-                <select
-                  id="soilSel"
-                  aria-label="Soil profile"
-                  value={String(soilMul)}
-                  onChange={(e) => setSoilMul(+e.target.value)}
-                >
-                  {SOIL_PROFILES.map((sp) => (
-                    <option key={sp.value} value={sp.value}>
-                      {sp.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div className="calc-out">
-              <div>
-                <span className="tag gold" style={{ marginBottom: 10 }}>
-                  Recommended Setup
-                </span>
-                <h3 id="recSys" style={{ fontSize: 26 }}>
-                  {crop.sys}
-                </h3>
-                <p className="m" id="recDesc" style={{ marginTop: 6, fontSize: 14.5 }}>
-                  {crop.desc}
-                </p>
-              </div>
-              <div className="calc-kpis">
-                <div className="kpi bd sp">
-                  <b id="kWater">{waterPct}%</b>
-                  <span>Water conserved vs flood</span>
-                </div>
-                <div className="kpi bd sp">
-                  <b id="kYield">+{crop.yield}%</b>
-                  <span>Estimated yield uplift</span>
-                </div>
-                <div className="kpi bd sp">
-                  <b id="kLiters">{litersM}M L</b>
-                  <span>Water saved / season</span>
-                </div>
-                <div className="kpi bd sp">
-                  <b id="kPump">{crop.pump}%</b>
-                  <span>Pump electricity saved</span>
-                </div>
-              </div>
-              <button type="button" className="b" id="calcQuote" onClick={handleCalcQuote}>
-                <Icon name="message-circle" />
-                Send this estimate on WhatsApp
-                <Icon name="arrow-right" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Emerald-Teal Engineering & Efficiency Comparison Band */}
-      <div className="dark-band sc rv fly-b" id="cmpBand">
-        <div className="w g2">
-          <div>
-            <div className="ey">
-              <Icon name="bar-chart-3" />
-              Precision engineering
-            </div>
-            <SplitHeading as="h2" className="split-h2 rv" style={{ marginTop: 14 }}>
-              Why micro-irrigation beats <em>flood watering</em>
-            </SplitHeading>
-            <p className="m" style={{ marginTop: 16 }}>
-              Traditional flood irrigation wastes over half of your pumped water to runoff, deep percolation, and
-              evaporation. Mauli systems deliver balanced moisture and nutrients directly to the active root zone.
-            </p>
-            <div className="cmp-list">
-              <div className="cmp-row">
-                <div className="cmp-head">
-                  <span>Water Use Efficiency</span>
-                  <span style={{ color: 'var(--gold-light)' }}>Mauli 92% vs Flood 42%</span>
-                </div>
-                <div className="cmp-bars">
-                  <div className="bar-track">
-                    <div className="bar-fill flex" style={{ '--target': '92%' }} />
-                  </div>
-                  <div className="bar-track">
-                    <div className="bar-fill trad" style={{ '--target': '42%' }} />
-                  </div>
-                </div>
-              </div>
-              <div className="cmp-row">
-                <div className="cmp-head">
-                  <span>Fertilizer Uptake (Fertigation)</span>
-                  <span style={{ color: 'var(--gold-light)' }}>Mauli 88% vs Flood 38%</span>
-                </div>
-                <div className="cmp-bars">
-                  <div className="bar-track">
-                    <div className="bar-fill flex" style={{ '--target': '88%' }} />
-                  </div>
-                  <div className="bar-track">
-                    <div className="bar-fill trad" style={{ '--target': '38%' }} />
-                  </div>
-                </div>
-              </div>
-              <div className="cmp-row">
-                <div className="cmp-head">
-                  <span>Root-Zone Moisture Uniformity</span>
-                  <span style={{ color: 'var(--gold-light)' }}>Mauli 95% vs Flood 45%</span>
-                </div>
-                <div className="cmp-bars">
-                  <div className="bar-track">
-                    <div className="bar-fill flex" style={{ '--target': '95%' }} />
-                  </div>
-                  <div className="bar-track">
-                    <div className="bar-fill trad" style={{ '--target': '45%' }} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div style={{ display: 'grid', gap: 16 }}>
-            <div className="dark-card bd sp rv fly-drop" style={{ '--d': '0s' }}>
-              <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <Icon name="shield-check" style={{ color: 'var(--gold-light)', width: 28, height: 28 }} />
-                <div>
-                  <h3>Anti-Clog Turbulent Flow</h3>
-                  <p className="m" style={{ marginTop: 6 }}>
-                    Precision-molded cylindrical and flat emitters feature wide labyrinth passages that flush silt
-                    particles naturally.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="dark-card bd sp rv fly-drop" style={{ '--d': '0.08s' }}>
-              <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <Icon name="sun" style={{ color: 'var(--gold-light)', width: 28, height: 28 }} />
-                <div>
-                  <h3>UV-Stabilized Virgin Polymers</h3>
-                  <p className="m" style={{ marginTop: 6 }}>
-                    Formulated to withstand harsh summer heat and solar radiation without cracking, warping, or premature
-                    brittleness.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="dark-card bd sp rv fly-drop" style={{ '--d': '0.16s' }}>
-              <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <Icon name="compass" style={{ color: 'var(--gold-light)', width: 28, height: 28 }} />
-                <div>
-                  <h3>Custom Field Hydraulics</h3>
-                  <p className="m" style={{ marginTop: 6 }}>
-                    Every layout is matched to your borewell discharge, slope gradient, crop spacing, and soil
-                    absorption rate.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -676,7 +436,7 @@ export default function Home({ heroReady, onSelectService }) {
             <div className="rv fly-b" style={{ '--d': '.1s' }}>
               <span className="n">2</span>
               <h3>Custom system plan</h3>
-              <p className="m">Select optimal Round Drip, Flat Drip, or Rain Pipe specs.</p>
+              <p className="m">Select optimal Hydrogol Drip, Flat Drip, or Rain Pipe specs.</p>
             </div>
             <div className="rv fly-t" style={{ '--d': '.2s' }}>
               <span className="n">3</span>
@@ -772,50 +532,6 @@ export default function Home({ heroReady, onSelectService }) {
         </div>
       </div>
 
-      {/* FAQ Accordion */}
-      <div className="sc">
-        <div className="w">
-          <div className="hd rv fly-t" style={{ justifyContent: 'center', textAlign: 'center' }}>
-            <div>
-              <div className="ey">
-                <Icon name="help-circle" />
-                Common questions
-              </div>
-              <SplitHeading as="h2" className="split-h2 rv">
-                Farmer <em>FAQ</em>
-              </SplitHeading>
-            </div>
-          </div>
-          <div className="faq-list rv fly-b" id="faqList">
-            {FAQS.map((f, i) => {
-              const isOpen = openFaq === i;
-              return (
-                <div
-                  key={f[0]}
-                  className={`faq-item bd sp rv fly-drop${isOpen ? ' open' : ''}`}
-                  style={{ '--d': `${(i % 4) * 0.08}s` }}
-                >
-                  <button
-                    type="button"
-                    className="faq-q"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? -1 : i)}
-                  >
-                    {f[0]}
-                    <Icon name="chevron-down" />
-                  </button>
-                  <div className="faq-a">
-                    <div>
-                      <p>{f[1]}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
       {/* CTA Banner */}
       <div className="cta rv fly-diag">
         <div className="w">
@@ -828,7 +544,7 @@ export default function Home({ heroReady, onSelectService }) {
               Upgrade your farm with <em>Mauli Drip Irrigation</em>
             </SplitHeading>
             <p className="m">
-              Get honest recommendations on Round Drip, Flat Drip, Rain Pipe sizing, and layout costing—direct from our
+              Get honest recommendations on Hydrogol Drip, Flat Drip, Rain Pipe sizing, and layout costing—direct from our
               agricultural support team.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>

@@ -2,12 +2,12 @@ export const shortProductName = (name) => name;
 
 export const PRODUCTS = [
   {
-    n: 'Mauli Round Drip Pipe',
+    n: 'Mauli Hydrogol Drip Pipe',
     i: 'droplets',
     img: 'F5.jfif',
-    alt: 'Black round drip pipe emitter releasing water droplet',
+    alt: 'Black Hydrogol drip pipe emitter releasing a water droplet',
     badges: ['16 / 20 mm', '4 LPH'],
-    d: 'High-quality round drip pipes designed for agricultural drip irrigation systems. Suitable for efficient water delivery directly to plant roots.',
+    d: 'High-quality Hydrogol drip pipes designed for agricultural drip irrigation systems. Suitable for efficient water delivery directly to plant roots.',
     f: [
       'Uniform discharge across long lateral runs & sloped terrains',
       'Anti-clog turbulent flow emitters with wide filtration path',
@@ -102,7 +102,7 @@ export const HERO_SLIDES = [
     primaryBtn: 'Discover more',
     secondaryBtn: 'Contact now',
     tabNum: '01',
-    tabLabel: 'Round Drip',
+    tabLabel: 'Hydrogol Drip',
   },
   {
     img: '/MAULI%20Irrigation%20in%20the%20Fields.png',

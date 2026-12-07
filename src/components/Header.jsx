@@ -37,10 +37,7 @@ export default function Header({ currentRoute }) {
     <header id="hd" className={scrolled ? 's' : ''}>
       <div className="nv">
         <a href="#home" className="lg">
-          <span>
-            <Icon name="droplet" />
-          </span>
-          Mauli Drip Irrigation
+          <img src="/mauli-logo.png" alt="Mauli Drip Pipe — Shetkari Hitay, Shetkari Sukhay" />
         </a>
         <nav id="nv" className={menuOpen ? 'open' : ''} aria-label="Primary Navigation">
           {NAV_LINKS.map((link) => (

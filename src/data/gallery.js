@@ -1,7 +1,7 @@
 export const GALLERY_ITEMS = [
   {
     category: 'drip',
-    title: 'Round Drip • Root-Zone Water Drop',
+    title: 'Hydrogol Drip • Root-Zone Water Drop',
     img: 'F5.jfif',
     height: '300px',
     imgClass: '',
