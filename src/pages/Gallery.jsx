@@ -4,6 +4,8 @@ import Icon from '../components/Icon';
 import SplitHeading from '../components/SplitHeading';
 import { GALLERY_FILTERS, GALLERY_ITEMS } from '../data/gallery';
 
+const GALLERY_PAGE_ITEMS = GALLERY_ITEMS.slice(0, 3);
+
 export default function Gallery() {
   const [filter, setFilter] = useState('all');
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -11,8 +13,8 @@ export default function Gallery() {
   const visibleItems = useMemo(
     () =>
       filter === 'all'
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((item) => item.category === filter),
+        ? GALLERY_PAGE_ITEMS
+        : GALLERY_PAGE_ITEMS.filter((item) => item.category === filter),
     [filter]
   );
 
@@ -47,26 +49,25 @@ export default function Gallery() {
               Explore our <em>projects</em>
             </SplitHeading>
             <p className="m" style={{ maxWidth: 540, fontSize: 18 }}>
-              Real agricultural irrigation photos showcasing drip lines, micro-sprinklers, pipe coils, and wide-area
-              field coverage.
+              Real agricultural irrigation photos showcasing Hydrogol Drip, Flat Drip, and Rain Pipe systems.
             </p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 20 }}>
-              <span className="tag gold">7 Field Visuals</span>
+              <span className="tag gold">5 Field Visuals</span>
               <span className="tag">Click any photo to zoom</span>
             </div>
           </div>
           <div className="gal-collage">
             <div className="im rv fly-t">
-              <img src="F4.jfif" alt="Field sprinkler irrigation rows" />
+              <img
+                src="/MAULI%20Drip%20Irrigation_%20Efficient%20Field%20Sprays.png"
+                alt="Mauli Rain Pipe spraying water across crop rows"
+              />
             </div>
             <div className="im rv fly-r" style={{ '--d': '.08s' }}>
-              <img src="F5.jfif" alt="Close-up drip emitter" />
-            </div>
-            <div className="im rv fly-l" style={{ '--d': '.16s' }}>
-              <img src="F2.jfif" alt="Raised bed micro-sprinklers" />
-            </div>
-            <div className="im rv fly-b" style={{ '--d': '.24s' }}>
-              <img src="F7.jfif" alt="Lay-flat gated irrigation pipe" />
+              <img
+                src="/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png"
+                alt="Mauli Hydrogol drip pipe advertisement in an irrigated field"
+              />
             </div>
           </div>
         </div>

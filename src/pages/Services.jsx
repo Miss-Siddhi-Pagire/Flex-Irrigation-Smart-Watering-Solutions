@@ -4,9 +4,9 @@ import { PRODUCTS, shortProductName } from '../data/products';
 import { useEffect, useRef } from 'react';
 
 const QUICK_PICKS = [
-  { idx: 0, img: 'F5.jfif', alt: 'Hydrogol Drip', title: 'Mauli Hydrogol Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-t', delay: '0s' },
+  { idx: 0, img: '/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png', alt: 'Mauli Hydrogol drip pipe advertisement in an irrigated field', title: 'Mauli Hydrogol Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-t', delay: '0s' },
   { idx: 1, img: '/MAULI%20Irrigation%20in%20the%20Fields.png', alt: 'Flat Drip', title: 'Mauli Flat Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-r', delay: '.08s' },
-  { idx: 2, img: 'F4.jfif', alt: 'Rain Pipe', title: 'Mauli Rain Pipe', sub: '3–8m Spray Coverage', fly: 'fly-b', delay: '.16s' },
+  { idx: 2, img: '/MAULI%20Drip%20Irrigation_%20Efficient%20Field%20Sprays.png', alt: 'Mauli Rain Pipe spraying water across crop rows', title: 'Mauli Rain Pipe', sub: '2–4m Spray Coverage', fly: 'fly-b', delay: '.16s' },
 ];
 
 export default function Services({ activeTab, onSelectTab, onSelectQuote }) {
@@ -183,19 +183,19 @@ export default function Services({ activeTab, onSelectTab, onSelectQuote }) {
                   <td><b>Pipe Size</b></td>
                   <td>16 mm, 20 mm</td>
                   <td>16 mm, 20 mm</td>
-                  <td>32–63 mm</td>
+                  <td>20 mm</td>
                 </tr>
                 <tr>
                   <td><b>Discharge / Spread</b></td>
                   <td>4 LPH emitters</td>
                   <td>4 LPH emitters</td>
-                  <td>3–8 meter spray width</td>
+                  <td>2–4 meter spray width</td>
                 </tr>
                 <tr>
                   <td><b>Operating Pressure</b></td>
-                  <td>1.0 – 2.5 kg/cm²</td>
-                  <td>0.5 – 1.5 kg/cm²</td>
-                  <td>0.8 – 1.5 kg/cm²</td>
+                  <td>1 – 1.5 kg/cm²</td>
+                  <td>1 – 1.5 kg/cm²</td>
+                  <td>1 – 1.5 kg/cm²</td>
                 </tr>
                 <tr>
                   <td><b>Best Suited Crops</b></td>

@@ -8,8 +8,10 @@ const TRUST_ITEMS = [
   { icon: 'award', title: '5.0 ★ Farmer Rating', sub: 'Verified customer trust' },
   { icon: 'droplets', title: '65% Water Conservation', sub: 'Precision root delivery' },
   { icon: 'wrench', title: 'Turnkey Installation', sub: 'Survey, setup & service' },
-  { icon: 'clock', title: '7-Day Farm Support', sub: '9:00 AM – 6:00 PM hours' },
+  { icon: 'message-circle', title: '7-Day Farm Support', sub: 'Guidance for your irrigation needs' },
 ];
+
+const PROJECT_ITEMS = GALLERY_ITEMS.slice(0, 3);
 
 const TESTIMONIALS = [
   {
@@ -129,9 +131,12 @@ export default function Home({ heroReady, onSelectService }) {
           <div className="tr" id="tr" style={{ transform: `translateX(-${slideIdx * 100}%)` }}>
             {HERO_SLIDES.map((slide, idx) => {
               const isOn = heroReady && idx === slideIdx;
+              const isPortraitProduct = idx === 0 || idx === 2;
               return (
                 <div key={slide.tabNum} className={`sl${isOn ? ' on' : ''}`}>
-                  <div className="sl-bg">
+                  <div
+                    className={`sl-bg${isPortraitProduct ? ' poster-bg' : ''}`}
+                  >
                     <img src={slide.img} alt={slide.alt} />
                   </div>
                   <div className="blinds" aria-hidden="true">
@@ -244,12 +249,15 @@ export default function Home({ heroReady, onSelectService }) {
               <img src="/MAULI%20Irrigation%20in%20the%20Fields.png" alt="Field installation of flexible irrigation pipe and drip lines" />
             </div>
             <div className="im px rv fly-r" style={{ '--d': '.15s' }}>
-              <img src="F5.jfif" alt="Drip irrigation droplet watering crop root zone" />
+              <img
+                src="/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png"
+                alt="Mauli Hydrogol drip pipe advertisement in an irrigated field"
+              />
             </div>
             <div className="glass rv fly-t" style={{ '--d': '.28s' }}>
               <Icon name="shield-check" />
               <div>
-                <b>15+ Years</b>
+                <b>10+ Years</b>
                 <span>Agricultural experience</span>
               </div>
             </div>
@@ -283,7 +291,7 @@ export default function Home({ heroReady, onSelectService }) {
             </ul>
             <div className="st">
               <div className="bd sp rv fly-drop" style={{ '--d': '0s' }}>
-                <b data-n="15" data-s="+">0</b>
+                <b data-n="10" data-s="+">0</b>
                 <span className="m">Years field expertise</span>
               </div>
               <div className="bd sp rv fly-drop" style={{ '--d': '0.08s' }}>
@@ -382,7 +390,10 @@ export default function Home({ heroReady, onSelectService }) {
           <div className="bn">
             <div className="big bd sp rv fly-drop" style={{ '--d': '0s' }}>
               <div className="im">
-                <img src="F4.jfif" alt="Wide-area field sprinkler rain pipe irrigation" />
+                <img
+                  src="/MAULI%20Drip%20Irrigation_%20Efficient%20Field%20Sprays.png"
+                  alt="Mauli Rain Pipe spraying water across crop rows"
+                />
               </div>
               <div className="glass">
                 <b style={{ fontFamily: "'Fraunces',serif", fontSize: 22 }}>Proven terrain performance</b>
@@ -403,7 +414,7 @@ export default function Home({ heroReady, onSelectService }) {
               <span className="m">Cost-effective drip &amp; rain pipes accessible to every farmer.</span>
             </div>
             <div className="wide bd sp rv fly-drop" style={{ '--d': '0.24s' }}>
-              <span className="num">15+ years</span>
+              <span className="num">10+ years</span>
               <h3>Guided by real field experience</h3>
               <span className="m">
                 Sustainable, affordable systems plus installation, maintenance &amp; agricultural consulting.
@@ -468,7 +479,7 @@ export default function Home({ heroReady, onSelectService }) {
           </div>
           <div className="car rv fly-drop" id="pjs">
             <div className="pjs-track">
-              {[...GALLERY_ITEMS, ...GALLERY_ITEMS].map((item, idx) => (
+              {[...PROJECT_ITEMS, ...PROJECT_ITEMS].map((item, idx) => (
                 <div key={`${item.title}-${idx}`} className="im pj">
                   <img src={item.img} className={item.imgClass} alt={item.title} loading="lazy" />
                   <div className="glass">
@@ -557,9 +568,6 @@ export default function Home({ heroReady, onSelectService }) {
                 Call +91 93561 61738
               </a>
             </div>
-          </div>
-          <div className="im">
-            <img src="F7.jfif" alt="Flexible irrigation line watering corn crop rows" />
           </div>
         </div>
       </div>

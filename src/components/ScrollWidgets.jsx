@@ -33,15 +33,6 @@ export default function ScrollWidgets() {
         <Icon name="arrow-up" />
       </button>
 
-      <a
-        className="wa"
-        href="https://wa.me/919356161738?text=Hi%20Mauli%20Drip%20Irrigation!%20I%20would%20like%20to%20enquire%20about%20irrigation%20systems."
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        <Icon name="message-circle" />
-      </a>
     </>
   );
 }

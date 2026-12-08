@@ -54,19 +54,9 @@ export default function Contact({ selectedProduct }) {
           <div className="avail-card rv fly-r bd sp">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <b style={{ fontFamily: "'Fraunces',serif", fontSize: 20 }}>Quick Consultation</b>
-              <span className="tag gold">Open 7 Days</span>
+              <span className="tag gold">Farm Support</span>
             </div>
             <div className="avail-row bd sp rv fly-drop" style={{ '--d': '0s' }}>
-              <Icon name="clock" />
-              <div>
-                <b>Working Hours</b>
-                <br />
-                <span className="m" style={{ fontSize: 13 }}>
-                  Mon – Sun, 9:00 AM – 6:00 PM
-                </span>
-              </div>
-            </div>
-            <div className="avail-row bd sp rv fly-drop" style={{ '--d': '0.08s' }}>
               <Icon name="message-circle" />
               <div>
                 <b>WhatsApp Replies</b>
@@ -76,7 +66,7 @@ export default function Contact({ selectedProduct }) {
                 </span>
               </div>
             </div>
-            <div className="avail-row bd sp rv fly-drop" style={{ '--d': '0.16s' }}>
+            <div className="avail-row bd sp rv fly-drop" style={{ '--d': '0.08s' }}>
               <Icon name="map-pin" />
               <div>
                 <b>Vambori Location</b>
@@ -97,7 +87,7 @@ export default function Contact({ selectedProduct }) {
               <Icon name="user" />
               <div>
                 <b>Owner &amp; Director</b>
-                Your Name — Mauli Drip Irrigation
+                Mauli Drip Irrigation
               </div>
             </div>
             <a className="in-c bd sp rv fly-drop" style={{ '--d': '0.08s' }} href="tel:+919356161738">
@@ -127,13 +117,6 @@ export default function Contact({ selectedProduct }) {
                 {BUSINESS_ADDRESS}
               </div>
             </a>
-            <div className="in-c bd sp rv fly-drop" style={{ '--d': '0s' }}>
-              <Icon name="clock" />
-              <div>
-                <b>Working Hours</b>
-                Monday – Sunday, 9:00 AM – 6:00 PM
-              </div>
-            </div>
           </div>
 
           <form id="fm" className="rv fly-r bd sp" onSubmit={handleSubmit}>
@@ -143,7 +126,7 @@ export default function Contact({ selectedProduct }) {
             </p>
             <div className="fm-row">
               <label>
-                Your name
+                Name
                 <input
                   id="fn"
                   placeholder="e.g. Sample Name"

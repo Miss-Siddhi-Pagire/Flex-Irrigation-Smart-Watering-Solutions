@@ -49,7 +49,6 @@ export default function Footer({ onSelectService }) {
               <li>{BUSINESS_ADDRESS}</li>
               <li><a href="tel:+919356161738">+91 93561 61738</a></li>
               <li><a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a></li>
-              <li>Mon–Sun, 9:00 AM – 6:00 PM</li>
             </ul>
           </div>
         </div>

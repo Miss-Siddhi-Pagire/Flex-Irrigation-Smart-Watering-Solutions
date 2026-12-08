@@ -53,7 +53,10 @@ export default function About() {
               <img src="/MAULI%20Irrigation%20in%20the%20Fields.png" alt="Farmers laying flexible irrigation lines" />
             </div>
             <div className="im rv fly-b" style={{ '--d': '.1s' }}>
-              <img src="F2.jfif" alt="Micro-sprinklers watering green raised beds" />
+              <img
+                src="/Drip%20Irrigation%20in%20a%20Sunlit%20Field.png"
+                alt="Drip irrigation sprinklers watering a sunlit field"
+              />
             </div>
             <div className="im rv fly-r" style={{ '--d': '.2s' }}>
               <img src="F3.jfif" alt="Irrigation pipe coils and field coverage" />
@@ -69,7 +72,10 @@ export default function About() {
               <img src="/MAULI%20Irrigation%20in%20the%20Fields.png" alt="Agricultural field setup with flexible drip irrigation" />
             </div>
             <div className="im px rv fly-r" style={{ '--d': '.15s' }}>
-              <img src="F2.jfif" alt="Precision micro-sprinklers watering green beds" />
+              <img
+                src="/Drip%20Irrigation%20in%20a%20Sunlit%20Field.png"
+                alt="Drip irrigation sprinklers watering a sunlit field"
+              />
             </div>
             <div className="glass rv fly-t" style={{ '--d': '.25s' }}>
               <Icon name="award" />
