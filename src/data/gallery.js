@@ -48,27 +48,6 @@ export const GALLERY_ITEMS = [
     height: '300px',
     imgClass: '',
   },
-  {
-    category: 'drip',
-    title: 'High-Pressure Mist Nozzle Spray',
-    img: '/F1.jfif',
-    height: '300px',
-    imgClass: 'top',
-  },
-  {
-    category: 'drip',
-    title: 'Gated Lay-Flat Furrow Irrigation',
-    img: '/F7.jfif',
-    height: '300px',
-    imgClass: '',
-  },
-  {
-    category: 'rain',
-    title: 'Raised Bed Micro-Sprinklers',
-    img: '/F2.jfif',
-    height: '300px',
-    imgClass: '',
-  },
 ];
 
 export const GALLERY_FILTERS = [
