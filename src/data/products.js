@@ -4,8 +4,8 @@ export const PRODUCTS = [
   {
     n: 'Mauli Hydrogol Drip Pipe',
     i: 'droplets',
-    img: '/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png',
-    alt: 'Mauli Hydrogol drip pipe advertisement in an irrigated field',
+    img: '/hydrogel-drip-field.jpeg',
+    alt: 'Hydrogol drip irrigation watering young plants at the root zone',
     badges: ['16 / 20 mm', '4 LPH'],
     d: 'High-quality Hydrogol drip pipes designed for agricultural drip irrigation systems. Suitable for efficient water delivery directly to plant roots.',
     f: [
@@ -92,8 +92,8 @@ export const PRODUCTS = [
 
 export const HERO_SLIDES = [
   {
-    img: '/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png',
-    alt: 'Mauli Hydrogol drip pipe advertisement in an irrigated field',
+    img: '/hydrogel-drip-field.jpeg',
+    alt: 'Hydrogol drip irrigation watering young plants at the root zone',
     eyebrow: 'Smart Watering Solutions',
     titleBefore: 'Mauli ',
     titleEm: 'Hydrogol Drip for healthy growth',

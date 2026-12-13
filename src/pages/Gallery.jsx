@@ -4,8 +4,6 @@ import Icon from '../components/Icon';
 import SplitHeading from '../components/SplitHeading';
 import { GALLERY_FILTERS, GALLERY_ITEMS } from '../data/gallery';
 
-const GALLERY_PAGE_ITEMS = GALLERY_ITEMS.slice(0, 3);
-
 export default function Gallery() {
   const [filter, setFilter] = useState('all');
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -13,8 +11,8 @@ export default function Gallery() {
   const visibleItems = useMemo(
     () =>
       filter === 'all'
-        ? GALLERY_PAGE_ITEMS
-        : GALLERY_PAGE_ITEMS.filter((item) => item.category === filter),
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((item) => item.category === filter),
     [filter]
   );
 
@@ -52,7 +50,7 @@ export default function Gallery() {
               Real agricultural irrigation photos showcasing Hydrogol Drip, Flat Drip, and Rain Pipe systems.
             </p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 20 }}>
-              <span className="tag gold">5 Field Visuals</span>
+              <span className="tag gold">{GALLERY_ITEMS.length} Field Visuals</span>
               <span className="tag">Click any photo to zoom</span>
             </div>
           </div>
@@ -65,8 +63,8 @@ export default function Gallery() {
             </div>
             <div className="im rv fly-r" style={{ '--d': '.08s' }}>
               <img
-                src="/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png"
-                alt="Mauli Hydrogol drip pipe advertisement in an irrigated field"
+                src="/hydrogel-drip-field.jpeg"
+                alt="Hydrogol drip irrigation watering young plants at the root zone"
               />
             </div>
           </div>

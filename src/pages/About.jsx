@@ -50,16 +50,16 @@ export default function About() {
           </div>
           <div className="ph-strip">
             <div className="im rv fly-l">
-              <img src="/MAULI%20Irrigation%20in%20the%20Fields.png" alt="Farmers laying flexible irrigation lines" />
+              <img src="/crop-drip-field.jpeg" alt="Banana crop growing in a drip-irrigated field" />
             </div>
             <div className="im rv fly-b" style={{ '--d': '.1s' }}>
               <img
-                src="/Drip%20Irrigation%20in%20a%20Sunlit%20Field.png"
-                alt="Drip irrigation sprinklers watering a sunlit field"
+                src="/vineyard-sunset.jpeg"
+                alt="Vineyard rows at sunset"
               />
             </div>
             <div className="im rv fly-r" style={{ '--d': '.2s' }}>
-              <img src="F3.jfif" alt="Irrigation pipe coils and field coverage" />
+              <img src="/drip-pipe-roll.jpeg" alt="Coil of drip irrigation pipe at the product facility" />
             </div>
           </div>
         </div>
@@ -69,12 +69,12 @@ export default function About() {
         <div className="w g2">
           <div className="ab">
             <div className="im rv fly-l">
-              <img src="/MAULI%20Irrigation%20in%20the%20Fields.png" alt="Agricultural field setup with flexible drip irrigation" />
+              <img src="/crop-drip-field.jpeg" alt="Banana crop growing in a drip-irrigated field" />
             </div>
             <div className="im px rv fly-r" style={{ '--d': '.15s' }}>
               <img
-                src="/Drip%20Irrigation%20in%20a%20Sunlit%20Field.png"
-                alt="Drip irrigation sprinklers watering a sunlit field"
+                src="/hydrogel-drip-field.jpeg"
+                alt="Hydrogol drip irrigation watering young plants at the root zone"
               />
             </div>
             <div className="glass rv fly-t" style={{ '--d': '.25s' }}>

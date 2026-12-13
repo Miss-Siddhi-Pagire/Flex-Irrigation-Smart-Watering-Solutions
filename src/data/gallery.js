@@ -1,8 +1,29 @@
 export const GALLERY_ITEMS = [
   {
     category: 'drip',
-    title: 'Hydrogol Drip • Root-Zone Water Drop',
-    img: '/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png',
+    title: 'Hydrogol Drip • Root-Zone Irrigation',
+    img: '/hydrogel-drip-field.jpeg',
+    height: '300px',
+    imgClass: '',
+  },
+  {
+    category: 'drip',
+    title: 'Vineyard • Irrigation at Sunset',
+    img: '/vineyard-sunset.jpeg',
+    height: '300px',
+    imgClass: '',
+  },
+  {
+    category: 'drip',
+    title: 'Drip Pipe • Product Coil',
+    img: '/drip-pipe-roll.jpeg',
+    height: '300px',
+    imgClass: '',
+  },
+  {
+    category: 'drip',
+    title: 'Banana Field • Drip Irrigation',
+    img: '/crop-drip-field.jpeg',
     height: '300px',
     imgClass: '',
   },

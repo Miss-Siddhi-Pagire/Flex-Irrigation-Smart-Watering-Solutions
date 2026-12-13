@@ -250,8 +250,8 @@ export default function Home({ heroReady, onSelectService }) {
             </div>
             <div className="im px rv fly-r" style={{ '--d': '.15s' }}>
               <img
-                src="/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png"
-                alt="Mauli Hydrogol drip pipe advertisement in an irrigated field"
+                src="/hydrogel-drip-field.jpeg"
+                alt="Hydrogol drip irrigation watering young plants at the root zone"
               />
             </div>
             <div className="glass rv fly-t" style={{ '--d': '.28s' }}>

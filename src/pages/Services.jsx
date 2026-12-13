@@ -4,7 +4,7 @@ import { PRODUCTS, shortProductName } from '../data/products';
 import { useEffect, useRef } from 'react';
 
 const QUICK_PICKS = [
-  { idx: 0, img: '/Mauli%20Drip%20Irrigation%20Farm%20Advertisement.png', alt: 'Mauli Hydrogol drip pipe advertisement in an irrigated field', title: 'Mauli Hydrogol Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-t', delay: '0s' },
+  { idx: 0, img: '/hydrogel-drip-field.jpeg', alt: 'Hydrogol drip irrigation watering young plants at the root zone', title: 'Mauli Hydrogol Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-t', delay: '0s' },
   { idx: 1, img: '/MAULI%20Irrigation%20in%20the%20Fields.png', alt: 'Flat Drip', title: 'Mauli Flat Drip', sub: '16 / 20 mm • 4 LPH', fly: 'fly-r', delay: '.08s' },
   { idx: 2, img: '/MAULI%20Drip%20Irrigation_%20Efficient%20Field%20Sprays.png', alt: 'Mauli Rain Pipe spraying water across crop rows', title: 'Mauli Rain Pipe', sub: '2–4m Spray Coverage', fly: 'fly-b', delay: '.16s' },
 ];
